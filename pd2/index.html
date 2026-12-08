@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار التطوير المهني ٢</title>
+<meta name="claude:search" content="اختبار تفاعلي من 80 سؤال اختيار من متعدد في مادة التطوير المهني 2 للعمارة: تكامل أنظمة المبنى، الأكواد والأنظمة السعودية، التخطيط العمراني، وإدارة المشاريع. تجاوب ثم تظهر النتيجة الكاملة مع تصحيح كل سؤال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ ودقيق، مثل ورقة اختبار مرتبة
+   IDEA: لوحة رسم معماري — ورق شبكي، حبر أسود، تصحيح بالقلم الأحمر
+   PICTURE: بطاقة السؤال نفسها هي الصورة، وفي النتيجة رقم كبير ودائرة نسبة
+   COLOUR and TYPE: أبيض ورقي، حبر أسود، أحمر تصحيح، أخضر للصح — IBM Plex Sans Arabic
+   LAYOUT: عمود واحد مريح حتى 860px، خريطة أسئلة قابلة للطي */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#121315);--paper:light-dark(#ffffff,#1b1d20);--ink:light-dark(#141518,#ecebe7);--mute:light-dark(#5d6168,#a2a6ad);--line:light-dark(#dcd9d2,#30333a);--grid:light-dark(#ece9e2,#1f2226);--red:light-dark(#cf3a1d,#ff7a5c);--ok:light-dark(#17804a,#4fd08a);--okbg:light-dark(#e6f4ec,#173324);--bad:light-dark(#c42f2f,#ff7676);--badbg:light-dark(#fbe9e7,#3a1d1d);--sel:light-dark(#141518,#ecebe7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;font-weight:600}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.35;cursor:default}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1.5px solid var(--ink)}
+header .wrap{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px 20px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--mute);margin:6px 0 0}
+.stamp{border:1.5px solid var(--ink);background:var(--paper);padding:8px 14px;font-size:14px;line-height:1.4;border-radius:4px}
+.stamp b{display:block;font-size:22px}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sw a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border:1.5px solid var(--ink);border-radius:20px;background:var(--paper);min-height:40px;display:inline-flex;align-items:center}
+.sw a[aria-current]{background:var(--ink);color:var(--paper)}
+</style>
+<header><div class="wrap">
+  <div><nav class="sw"><a href="/pd-quiz/">تطوير مهني ١</a><a href="/pd-quiz/pd2/" aria-current="page">تطوير مهني ٢</a></nav><h1>اختبار التطوير المهني ٢</h1><p class="sub" id="sub"></p></div>
+  <div class="stamp" id="stamp"></div>
+</div></header>
+
+<style>
+section{padding-block:28px 56px}
+h2{font-size:22px;margin:0 0 14px;line-height:1.3}
+.units{display:grid;gap:10px;margin-bottom:26px}
+.unit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.unit:has(input:checked){border-color:var(--ink)}
+.unit input,.opt input{width:22px;height:22px;accent-color:var(--ink);margin:0}
+.unit .t{font-weight:600}.unit .e{display:block;color:var(--mute);font-size:14px;direction:ltr;text-align:right}
+.unit .n{font-size:14px;color:var(--mute);white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opts{display:grid;gap:8px;margin-bottom:26px}
+.opt{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+.opt small{color:var(--mute);display:block;font-size:14px}
+.total{color:var(--mute);margin-inline-start:auto}
+</style>
+<section id="home"><div class="wrap">
+  <h2>اختر الوحدات</h2>
+  <div class="units" id="units"></div>
+  <h2>الإعدادات</h2>
+  <div class="opts">
+    <label class="opt"><input type="checkbox" id="shufQ" checked><span>خلط ترتيب الأسئلة<small>عشان ما تحفظ الترتيب</small></span></label>
+    <label class="opt"><input type="checkbox" id="shufO"><span>خلط ترتيب الخيارات<small>الإجابة الصحيحة تتغير مكانها كل مرة</small></span></label>
+    <label class="opt"><input type="checkbox" id="study"><span>وضع المذاكرة<small>يبيّن لك الصح والغلط بعد كل سؤال مباشرة</small></span></label>
+  </div>
+  <div class="row"><button class="btn pri" id="go">ابدأ الاختبار</button><span class="total" id="selCount"></span></div>
+</div></section>
+
+<style>
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 18px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .25s}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.card{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:clamp(18px,3vw,30px);box-shadow:6px 6px 0 var(--grid)}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--mute);margin-bottom:12px}
+.q{direction:ltr;text-align:left;font-size:clamp(18px,2.6vw,21px);font-weight:600;line-height:1.45;margin:0 0 18px}
+.q .num{color:var(--red);margin-right:6px}
+.ch{direction:ltr;display:grid;gap:10px}
+.c{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:48px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:transparent;line-height:1.45}
+.c .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font-size:13px;font-weight:600;text-transform:lowercase}
+.c:hover{border-color:var(--mute)}
+.c.on{border-color:var(--sel)}.c.on .k{background:var(--sel);border-color:var(--sel);color:var(--paper)}
+.c.right{border-color:var(--ok);background:var(--okbg)}.c.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.c.wrong{border-color:var(--bad);background:var(--badbg)}.c.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{margin-top:14px;font-weight:600;min-height:1.6em}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.nav .row{gap:10px}
+.mapbtn{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0 4px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:14px;direction:ltr}
+.map button{height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);font-size:14px}
+.map .a{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.map .cur{outline:2.5px solid var(--red);outline-offset:1px}
+.map .r{background:var(--ok);border-color:var(--ok);color:#fff}.map .w{background:var(--bad);border-color:var(--bad);color:#fff}
+.hint{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<section id="quiz" class="hide"><div class="wrap">
+  <div class="meta"><span id="qPos"></span><span id="qAns"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="card">
+    <span class="tag" id="qUnit"></span>
+    <p class="q" id="qText"></p>
+    <div class="ch" id="qCh"></div>
+    <div class="fb" id="qFb"></div>
+  </div>
+  <div class="nav">
+    <div class="row"><button class="btn" id="prev">السابق</button><button class="btn pri" id="next">التالي</button></div>
+    <div class="row"><button class="mapbtn" id="mapT">خريطة الأسئلة</button><button class="btn" id="fin">إنهاء وتصحيح</button></div>
+  </div>
+  <div class="map hide" id="map"></div>
+  <p class="hint">اختصارات: الأرقام 1–4 للاختيار، والأسهم للتنقل</p>
+</div></section>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg>div{background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:24px;max-width:420px;width:100%}
+.dlg p{margin:0 0 18px}
+</style>
+<div class="dlg hide" id="dlg"><div><p id="dlgT"></p><div class="row"><button class="btn pri" id="dlgY">أنهِ الاختبار</button><button class="btn" id="dlgN">أكمل الحل</button></div></div></div>
+
+<style>
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center;margin-bottom:28px}
+.ring{width:clamp(130px,26vw,180px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--ok)) calc(var(--p)*1%),var(--line) 0)}
+.ring>div{width:80%;aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font-size:clamp(30px,6vw,44px)}
+.ring span{font-size:14px;color:var(--mute)}
+.verdict{font-size:clamp(26px,4.5vw,38px);font-weight:700;line-height:1.15;margin:0 0 8px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute)}
+.stats b{color:var(--ink)}
+.ubars{display:grid;gap:12px;margin-bottom:30px}
+.ub{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;align-items:center}
+.ub .l{font-size:15px}.ub .v{text-align:left;font-weight:600;white-space:nowrap}
+.ub .bar{grid-column:1/-1;margin:0;height:8px}
+.ub .bar i{background:var(--ok)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{min-height:40px;padding:6px 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--paper);font-size:15px}
+.filters button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rev{display:grid;gap:14px;margin-bottom:28px}
+.ri{background:var(--paper);border:1.5px solid var(--line);border-inline-start:5px solid var(--bad);border-radius:12px;padding:16px 18px}
+.ri.ok{border-inline-start-color:var(--ok)}.ri.skip{border-inline-start-color:var(--mute)}
+.ri .q{font-size:17px;margin-bottom:12px}
+.ri .c{min-height:0;padding:8px 12px;cursor:default}
+.ri .st{font-size:14px;font-weight:600;margin-top:10px}
+.ri.ok .st{color:var(--ok)}.ri .st{color:var(--bad)}.ri.skip .st{color:var(--mute)}
+.empty{color:var(--mute);padding:20px 0}
+@media(max-width:600px){.score{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.stats{justify-content:center}}
+</style>
+<section id="res" class="hide"><div class="wrap">
+  <div class="score">
+    <div class="ring" id="ring"><div><b id="rPct"></b><span>النسبة</span></div></div>
+    <div><p class="verdict" id="verdict"></p><div class="stats" id="stats"></div></div>
+  </div>
+  <h2>حسب الوحدة</h2>
+  <div class="ubars" id="ubars"></div>
+  <div class="row" style="margin-bottom:30px"><button class="btn pri" id="againW">أعد الأسئلة الغلط فقط</button><button class="btn" id="againA">أعد الاختبار كامل</button><button class="btn" id="homeB">الصفحة الرئيسية</button></div>
+  <h2>مراجعة الإجابات</h2>
+  <div class="filters" id="filters"></div>
+  <div class="rev" id="rev"></div>
+</div></section>
+
+<script>
+{
+const U=[
+{ar:"الوحدة ١: تكامل أنظمة المبنى",en:"Building Systems Integration",q:[
+["Which component of an HVAC system is primarily responsible for the distribution of conditioned air throughout a building?",["Chiller","Ductwork","Condenser","Thermostat"],1],
+["In acoustical design, what does the “Noise Reduction Coefficient” (NRC) specifically measure?",["The amount of sound reflected by a surface","The speed of sound through a material","The ability of a material to absorb sound","The total decibel level of a room"],2],
+["Which lighting metric is used to describe the “color temperature” of a light source, affecting the psychological feel of a space?",["Kelvin (K)","Lumens","Foot-candles","Watts"],0],
+["What is the primary role of an IoT-based Building Management System (BMS)?",["To increase manual maintenance checks","To replace structural components with digital ones","To integrate and automate various systems for efficiency","To act as a standalone backup power generator"],2],
+["In plumbing systems, what is the purpose of a “P-trap”?",["To speed up the flow of water","To prevent sewer gases from entering the building","To filter out solid waste","To regulate water pressure"],1],
+["Which factor most significantly impacts the “reverberation time” of a lecture hall?",["The color of the walls","The electrical load of the room","The volume of the room and the absorption of surfaces","The number of emergency exits"],2],
+["When designing for “Illumination Effect,” what is the purpose of “Wall Washing”?",["To clean the walls using UV light","To provide high-intensity task lighting specifically for detailed work","To provide a uniform, flat light across a vertical surface","To highlight specific small artifacts"],2],
+["Which electrical system component is designed to protect a circuit from damage caused by an overload or short circuit?",["Transformer","Circuit Breaker","Busbar","Inverter"],1],
+["How do Smart Windows (Electrochromic glass) contribute to building system integration?",["By increasing the structural strength of the facade","By changing tint to reduce solar heat gain and HVAC load","By acting as the primary source of artificial lighting through integrated LED layers","By replacing the need for plumbing vents"],1],
+["What is “Impact Insulation Class” (IIC) used to evaluate in a multi-story building?",["The resistance of walls to airborne noise","The floor's ability to reduce footstep or dropping noises","The loudness of the fire alarm system","The thermal resistance of floor slabs"],1],
+["Which HVAC system type is best suited for providing individual temperature control to many different rooms simultaneously?",["Single Zone Constant Volume system","Gravity furnace","Variable Air Volume (VAV) system","Exhaust fan"],2],
+["In the context of “Digital-based systems,” what does a “Digital Twin” represent in building performance?",["A second identical building built nearby","A virtual model that mimics the real-time status of a building","A backup server for the building's Wi-Fi","The blueprint used during the initial design phase"],1],
+["Which type of lighting is designed primarily to help people find their way out of a building during a power failure?",["Ambient lighting","Accent lighting","Decorative lighting","Emergency and Exit lighting"],3],
+["Which material property is most critical for “Sound Isolation” between two adjacent office spaces?",["Porous surface texture","Reflective finish","Mass and Density","Lightweight construction"],2],
+["In a building's electrical system, what is the function of a “Step-down Transformer”?",["To convert high utility voltage to lower, usable building voltage","To increase voltage for long-distance transmission","To measure the amount of electricity consumed","To provide power during a blackout"],0],
+["What is the main benefit of integrating “Occupancy Sensors” into a building's lighting and HVAC systems?",["To monitor employee productivity by tracking the exact amount of time","To increase the brightness of the sun","To reduce energy consumption when spaces are empty","To provide high-speed internet to users"],2],
+["Which plumbing component is essential for maintaining atmospheric pressure in the pipes and allowing waste to flow freely?",["Cleanout","Vent Stack","Check Valve","Water Meter"],1],
+["When analyzing “Light Sensitivity” for a museum gallery, which factor is most critical to prevent damage to artifacts?",["The total number of fixtures","The cost of the light bulbs","The UV (Ultraviolet) radiation levels","The height of the ceiling"],2],
+["Which acoustical phenomenon occurs when sound waves are reflected off a curved concave surface, causing the sound to concentrate in one specific area?",["Sound Diffusion","Sound Attenuation","Sound Transmission","Acoustical Focusing"],3],
+["In the context of Smart Buildings and IoT, what is the primary function of an “Actuator”?",["To gather data from the environment like temperature or light","To receive a signal and perform a physical action, such as opening a motorized damper","To store historical building performance data in the cloud","To provide a high-speed wireless connection for occupants"],1]]},
+{ar:"الوحدة ٢: الأكواد والأنظمة",en:"Codes and Regulations (SBC & International Standards)",q:[
+["What is the primary purpose of building codes like the SBC in the construction process?",["To provide aesthetic guidelines for the facade","To reduce the total cost of construction materials","To ensure public health, safety, and general welfare","To dictate the market price of the building upon completion"],2],
+["At which stage of a project must a designer primarily ensure the building's occupancy classification is correctly identified according to the code?",["After the building is occupied","During the initial design and permitting phase","Only during the structural testing phase","During the demolition phase"],1],
+["In the Saudi Building Code (SBC), which specific code would you consult for requirements regarding soil bearing capacity and footings?",["SBC 201 (General)","SBC 401 (Electrical)","SBC 303 (Foundations)","SBC 501 (Mechanical)"],2],
+["Which international organization’s standards are frequently integrated into or referenced by the Saudi Building Code?",["International Code Council (ICC)","World Health Organization (WHO)","International Monetary Fund (IMF)","Global Construction Union (GCU)"],0],
+["What does the “SBC 801” specifically regulate in the Saudi construction context?",["Structural Loads","Plumbing Systems","Electrical Installations","Fire Protection"],3],
+["When applying local regulations to site design, “Setback” requirements refer to:",["The maximum height a building can reach to prevent the obstruction of flight paths for aircraft","The minimum distance a building must be from the property line","The delay in construction due to weather conditions","The depth of the underground parking levels"],1],
+["Why is “Occupancy Classification” a fundamental step in applying building codes?",["Because it determines the required fire resistance and exit widths","Because it identifies the owner of the property","Because it sets the color palette for the interior design","Because it calculates the total electricity bill for the site by predicting the hourly power consumption"],0],
+["According to most codes, including the SBC, which of the following is a “Life Safety” requirement?",["The number of windows in a basement","The use of sustainable wood in flooring","The maximum travel distance to an exit","The type of smart home technology installed"],2],
+["In the context of SKU3.4, when are “Regulations” governing the building process applied?",["Only during the excavation phase","Only after the building has been handed over to the client","Before, during, and after the construction is complete","Only when a structural failure occurs"],2],
+["Which Saudi Building Code should be referenced for the design of reinforced concrete structures?",["SBC 601","SBC 304","SBC 1101","SBC 701"],1],
+["What is the main difference between a “Building Code” and “Building Specifications”?",["Codes are legal minimum requirements, while specifications are project-specific quality standards","Codes are optional, while specifications are mandatory by law","Codes only apply to government buildings, while specifications apply to private ones","There is no difference; the terms are interchangeable"],0],
+["“Means of Egress” in the SBC refers to:",["The method used to transport heavy building materials to the roof using external cranes","A continuous and unobstructed path of vertical and horizontal exit travel","The plumbing system used for wastewater","The digital system used to monitor energy consumption"],1],
+["When a local Saudi municipal regulation conflicts with a general international standard, which usually takes precedence for a project in Riyadh?",["The international standard, as it is more global","The local Saudi Building Code and municipal executive regulations","The designer's personal preference","The most expensive standard available"],1],
+["What is the role of the “Saudi Council of Engineers” in relation to code enforcement?",["They provide the funding for all private construction","They manufacture the materials required by the SBC, such as certified steel rebar and high-strength concrete","They oversee the professional licensing of those applying the codes","They are the primary source of furniture regulations"],2],
+["Under SLO3.4.1, codes governing the building after it is complete usually refer to:",["Zoning laws","Soil testing","Maintenance and Fire Safety Operations","Structural steel calculations"],2],
+["Which factor is used to determine the “Construction Type” (Type I to Type V) in building regulations?",["The fire-resistance rating of the structural elements","The total number of employees working on-site during the construction phase","The distance from the nearest airport","The complexity of the IoT systems installed"],0],
+["“SBC 601” is the designated code for which system in Saudi Arabia?",["Structural Steel","Energy Conservation","Interior Lighting","Landscape Design"],1],
+["What is the primary focus of the “SBC 1101”?",["High-rise commercial towers","Residential Buildings (Villas and small houses)","Industrial chemical plants","Public bridges and tunnels"],1],
+["Which Saudi Building Code (SBC) section must be consulted specifically for the design and installation of sanitary drainage and water supply systems?",["SBC 301","SBC 801","SBC 701 (Plumbing)","SBC 201"],2],
+["What is the legal implication of a building official issuing a “Certificate of Occupancy” (CO) based on code compliance?",["It grants the contractor permission to start the foundation work","It certifies that the building is safe to inhabit and complies with the approved plans and codes","It exempts the owner from paying any future utility bills","It serves as a decorative document for the building lobby"],1]]},
+{ar:"الوحدة ٣: التخطيط والتصميم العمراني",en:"Urban Planning and Design",q:[
+["Which urban design concept focuses on creating compact, walkable, and mixed-use communities as an alternative to urban sprawl?",["Garden City Movement","New Urbanism","Radiant City Theory","Concentric Zone Model"],1],
+["In urban planning, what is the primary purpose of “Zoning” regulations?",["To determine the architectural style of residential windows","To manage the city's annual social media budget and marketing campaigns intended to attract international tourism","To control the use of land and the density of development","To select the plant species for private backyard gardens"],2],
+["What does the term “Transit-Oriented Development” (TOD) refer to?",["Building large highways to connect remote rural areas","Creating high-density, mixed-use areas within walking distance of public transport","Designing specialized tracks for high-speed freight trains only","Relocating all residential zones away from bus and train stations"],1],
+["In landscape architecture, which element is considered “Hardscape”?",["Deciduous trees and shrubs","Paved walkways, retaining walls, and benches","Natural water bodies and wetlands that serve as complex ecological habitats","Perennial flower beds"],1],
+["Which theory, proposed by Ebenezer Howard, suggested self-contained communities surrounded by “Greenbelts”?",["Garden City Theory","The Sector Model","The Gridiron Plan","Central Place Theory"],0],
+["What is the “Floor Area Ratio” (FAR) used to measure in urban planning?",["The amount of sunlight reaching a public square","The relationship between a building's total floor area and the size of its lot","The number of people living in a single apartment unit","The speed of pedestrian movement in a commercial district"],1],
+["“Sustainable Urbanism” primarily emphasizes which of the following?",["Increasing the use of private luxury vehicles","Expanding suburban areas into agricultural land","Reducing environmental impact through walkability and energy efficiency","Building the tallest skyscrapers possible regardless of location"],2],
+["Which of the following best defines “Urban Design”?",["The study of regional economic inflation rates","The legal process of property tax collection and the subsequent redistribution of municipal funds into large-scale governmental pension schemes","The process of shaping the physical setting for life in cities, including buildings and public spaces","The manufacturing of street lighting fixtures"],2],
+["In the context of land use, what is a “Brownfield” site?",["Previously developed land that may be contaminated and requires remediation","Pristine forest land designated for new parks","Agricultural land used for organic farming","A desert area used for solar energy harvesting"],0],
+["What is the primary focus of “Landscape Design” in an urban context?",["Managing the city's underground sewage network","Designing the structural steel for high-rise bridges","Designing and managing outdoor public spaces and vegetation","Creating digital maps for autonomous vehicle navigation to ensure that self-driving cars can identify temporary road closures"],2],
+["The “15-Minute City” is an urban planning model where:",["It takes 15 minutes to drive across the entire city","Essential daily necessities are reachable within a short walk or bike ride from home","All buildings must be evacuated within 15 minutes during an emergency","The city provides free high-speed internet for 15 minutes a day"],1],
+["Which land-use category typically generates the highest volume of traffic during “Peak Hours”?",["Public Parks","Industrial Warehouses","Central Business Districts (CBD)","Low-density residential suburbs, where the total number of people is so small"],2],
+["“Urban Sprawl” is characterized by which of the following?",["Low-density, auto-dependent development spreading into rural land","High-density vertical living in the city center","Efficient use of public transportation and infrastructure","The preservation of historical city walls"],0],
+["What is a “Setback” in local planning codes?",["A delay in the construction schedule due to funding","The minimum distance a building must be placed from a street or property line","The height limit for a rooftop antenna used to prevent interference with low-flying aircraft","The number of trees required per square meter of a park"],1],
+["In transportation planning, “Induced Demand” suggests that:",["Building fewer roads leads to more traffic","Increasing road capacity often leads to more people choosing to drive, filling the new capacity","Public transport is only used by people without cars","Bicycles should be banned from major urban intersections"],1],
+["Which principle of urban design focuses on making a space feel safe and inviting through “Natural Surveillance”?",["Universal Design","Eyes on the Street","Brutalist Architecture","Gated Community Logic"],1],
+["What is the main goal of “Regional Planning”?",["Coordinating land use and infrastructure across multiple cities or a large geographic area","Deciding the interior layout of a single-family villa","Designing a single neighborhood playground by selecting the specific type of rubberized flooring","Regulating the signage of local small businesses"],0],
+["“Mixed-Use Development” refers to:",["Using both concrete and steel in a building's structure","Allowing both residents and tourists to use a public park","Combining residential, commercial, and cultural uses in a single building or area","Designing a road for both cars and heavy trucks"],2],
+["Which landscape feature helps manage stormwater runoff in a sustainable city?",["Concrete parking lots","Bioswales and rain gardens","Underground plastic storage tanks","Large decorative fountains"],1],
+["In urban economics, what does “Gentrification” usually involve?",["The total abandonment of a city center by the population","The transformation of a working-class neighborhood into one for higher-income residents","The lowering of property taxes to attract industrial factories","The process of turning a city into a completely agricultural zone"],1]]},
+{ar:"الوحدة ٤: إدارة المشاريع",en:"Project Management",q:[
+["In project management, what is the primary purpose of a Critical Path Method (CPM) schedule?",["To track the social media engagement of the project","To determine the exact aesthetic finish of the interior","To identify the sequence of tasks that determines the shortest project duration","To record the daily weather patterns and humidity levels to predict the exact drying time for external landscaping"],2],
+["Which document is used during the bidding process to provide detailed descriptions of material quality and workmanship standards?",["The project invoice","The site plan","Technical Specifications","The organization chart"],2],
+["What does “Value Engineering” aim to achieve during the budgeting phase?",["To increase the project cost to ensure higher luxury","To skip the safety inspections to save time","To replace the architect with a digital AI system entirely","To maintain or improve functionality while reducing unnecessary costs"],3],
+["According to SLO5.2.2, effective leadership in an architectural team primarily involves:",["Integration and coordination of various systems and specializations","Doing all the technical drawings alone to ensure accuracy","Avoiding communication with mechanical engineers","Changing the project deadline without telling the client"],0],
+["In a construction contract, what is “Liquidated Damages”?",["The cost of water damage during a flood","The profit margin for the architecture firm","A pre-agreed amount paid by the contractor to the owner for project delays","The tax paid on construction materials"],2],
+["Which of the following is a primary responsibility of a project manager regarding site safety?",["Designing the logo for the construction company","Selecting the color of the safety vests based on current fashion trends","Buying the cheapest safety gear available to save budget","Ensuring all personnel follow safety guidelines and wear PPE"],3],
+["When an architectural firm hires an external consultant for specialized HVAC design, this is an example of:",["In-house production","Bidding","Outsourcing","Project closeout"],2],
+["What is the main difference between “Cost Estimation” and “Budgeting”?",["Estimation predicts the cost of work; budgeting allocates available funds","Estimation is done after construction; budgeting is done before","Budgeting is a guess based on intuition, while estimation is a strict legal law that prevents any changes to the project price","There is no difference between the two terms"],0],
+["A “Change Order” is best described as:",["Ordering a different lunch for the site workers","The initial drawing submitted to the municipality","A formal amendment to the contract that modifies the scope of work or price","A document used to fire a subcontractor"],2],
+["Which aspect of project management covers the ethical and legal conducts of a business locally and internationally?",["Structural load calculations","Business laws and ethics","The list of tools found in a contractor's truck, categorized by their mechanical function","Marketing and social media"],1],
+["During the “Bidding” phase, what is the “Invitation to Bid”?",["A party held to celebrate the start of construction","A notification sent to contractors to submit a proposal for a project","A legal document that terminates a contract","A request for the client to pay the first installment"],1],
+["“Quality Control” (QC) in architectural projects refers to:",["The procedures used to ensure the work meets the specified standards","Increasing the number of workers on site","Reducing the time spent on drawings","Designing the most expensive building possible"],0],
+["In the context of team management, what is “Cross-disciplinary Coordination”?",["Making sure all architects use the same type of pencil","Hiring only people from the same university","Ensuring structural, mechanical, and electrical systems do not conflict","Following only the local codes while ignoring international ones"],2],
+["What is the “Scope of Work” (SOW) in a project management plan?",["The total number of hours an architect sleeps","A detailed description of all tasks and deliverables required for the project","The list of tools found in a contractor's truck, categorized by their mechanical function","The geographical location of the site only"],1],
+["Which of the following is considered a “Direct Cost” in construction budgeting?",["Marketing expenses for the architecture firm","Office rent for the project manager","General legal fees for the company","Labor and materials used on site"],3],
+["A “Gantt Chart” is a tool primarily used for:",["Visualizing the project schedule and task overlaps","Mixing different shades of paint","Calculating the wind load on a skyscraper","Storing digital 3D models"],0],
+["What is the purpose of “Project Documentation” setups?",["To create artistic posters for the building’s opening","To maintain a clear record of decisions, approvals, and changes","To hide errors made during the design phase","To replace the need for physical inspections"],1],
+["In terms of site responsibilities, who is typically responsible for the day-to-day supervision of construction?",["The Client","The Contractor (or Site Superintendent)","The Building Inspector","The Interior Decorator"],1],
+["Which “Business Conduct” is essential when practicing architecture internationally?",["Using the same currency for every project regardless of the country","Ignoring local regulations if international standards are better","Respecting local laws, cultural norms, and professional ethics","Only hiring staff from your home country"],2],
+["What is “Retainage” in a construction contract?",["The act of hiring back a fired employee","A percentage of the payment withheld until the project is satisfactorily completed","A fee paid to the architect for creative ideas","The process of recycling old building materials"],1]]}
+];
+const ALL=[];U.forEach((u,ui)=>u.q.forEach((x,i)=>ALL.push({id:ui+"-"+i,u:ui,n:i+1,q:x[0],o:x[1],a:x[2]})));
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L="abcd";
+const stampAll=()=>{$("stamp").innerHTML=`<b>${ar(ALL.length)}</b>سؤال`};stampAll();
+$("sub").textContent=`${ar(ALL.length)} سؤال في ${["","وحدة","وحدتين","ثلاث وحدات","أربع وحدات","خمس وحدات","ست وحدات"][U.length]||U.length+" وحدات"}، والتصحيح كامل بعد ما تخلص`;
+let S=null,filter="all";
+
+$("units").innerHTML=U.map((u,i)=>`<label class="unit"><input type="checkbox" value="${i}" checked><span><span class="t">${u.ar}</span><span class="e">${u.en}</span></span><span class="n">${ar(u.q.length)} سؤال</span></label>`).join("");
+const sel=()=>[...document.querySelectorAll("#units input:checked")].map(x=>+x.value);
+const upd=()=>{const n=sel().reduce((s,i)=>s+U[i].q.length,0);$("selCount").textContent=n?`المجموع: ${ar(n)} سؤال`:"اختر وحدة وحدة على الأقل";$("go").disabled=!n};
+$("units").addEventListener("change",upd);upd();
+
+function show(id){["home","quiz","res"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+
+function start(list){
+  const sq=$("shufQ").checked,so=$("shufO").checked;
+  const items=(sq?shuf(list):list).map(x=>({...x,ord:so?shuf([0,1,2,3]):[0,1,2,3]}));
+  S={items,ans:{},i:0,study:$("study").checked,t0:Date.now(),done:false};
+  $("stamp").innerHTML=`<b>${ar(items.length)}</b>سؤال`;
+  $("map").classList.add("hide");show("quiz");render();
+}
+$("go").onclick=()=>{const s=sel();start(ALL.filter(x=>s.includes(x.u)))};
+
+function render(){
+  const it=S.items[S.i],my=S.ans[it.id],shown=S.study&&my!==undefined;
+  const cnt=Object.keys(S.ans).length;
+  $("qPos").textContent=`السؤال ${ar(S.i+1)} من ${ar(S.items.length)}`;
+  $("qAns").textContent=`تمت الإجابة: ${ar(cnt)}`;
+  $("prog").style.width=(cnt/S.items.length*100)+"%";
+  $("qUnit").textContent=`${U[it.u].ar} · سؤال ${ar(it.n)}`;
+  $("qText").innerHTML=`<span class="num">${S.i+1}.</span>${esc(it.q)}`;
+  $("qCh").innerHTML=it.ord.map((o,k)=>{let c="c";if(shown){if(o===it.a)c+=" right";else if(o===my)c+=" wrong"}else if(o===my)c+=" on";
+    return `<button class="${c}" data-o="${o}" ${shown?"disabled":""}><span class="k">${L[k]}</span><span>${esc(it.o[o])}</span></button>`}).join("");
+  $("qFb").innerHTML=shown?(my===it.a?`<span style="color:var(--ok)">إجابة صحيحة ✓</span>`:`<span style="color:var(--bad)">خطأ — الصحيحة: ${L[it.ord.indexOf(it.a)]}</span>`):"";
+  $("prev").disabled=S.i===0;
+  $("next").textContent=S.i===S.items.length-1?"إنهاء وتصحيح":"التالي";
+  if(!$("map").classList.contains("hide"))drawMap();
+}
+function drawMap(){
+  $("map").innerHTML=S.items.map((it,k)=>{const m=S.ans[it.id];let c="";if(m!==undefined)c=S.study?(m===it.a?"r":"w"):"a";if(k===S.i)c+=" cur";return `<button class="${c}" data-k="${k}" aria-label="سؤال ${k+1}">${k+1}</button>`}).join("");
+}
+$("qCh").addEventListener("click",e=>{const b=e.target.closest(".c");if(!b||b.disabled)return;
+  const it=S.items[S.i];S.ans[it.id]=+b.dataset.o;render();
+  if(!S.study&&S.i<S.items.length-1)setTimeout(()=>{if(S&&S.items[S.i]===it){S.i++;render()}},260);
+});
+$("map").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.i=+b.dataset.k;render()});
+$("mapT").onclick=()=>{$("map").classList.toggle("hide");drawMap()};
+$("prev").onclick=()=>{if(S.i>0){S.i--;render()}};
+$("next").onclick=()=>{if(S.i<S.items.length-1){S.i++;render()}else ask()};
+$("fin").onclick=ask;
+function ask(){const left=S.items.length-Object.keys(S.ans).length;
+  if(!left)return finish();
+  $("dlgT").textContent=`باقي ${ar(left)} سؤال بدون إجابة، وتنحسب خطأ. تبي تنهي الاختبار؟`;$("dlg").classList.remove("hide");$("dlgN").focus()}
+$("dlgN").onclick=()=>$("dlg").classList.add("hide");
+$("dlgY").onclick=()=>{$("dlg").classList.add("hide");finish()};
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hide")||!$("dlg").classList.contains("hide"))return;
+  if(e.target.tagName==="INPUT")return;
+  const k=e.key.toLowerCase(),idx="1234".indexOf(k)>-1?"1234".indexOf(k):L.indexOf(k);
+  if(idx>-1&&k.length===1){const b=$("qCh").children[idx];if(b)b.click()}
+  else if(e.key==="ArrowLeft")$("next").click();
+  else if(e.key==="ArrowRight")$("prev").click();
+});
+
+function finish(){
+  S.done=true;const its=S.items,tot=its.length;
+  const right=its.filter(x=>S.ans[x.id]===x.a).length,skip=its.filter(x=>S.ans[x.id]===undefined).length,wrong=tot-right-skip;
+  const p=Math.round(right/tot*100),mins=Math.max(1,Math.round((Date.now()-S.t0)/60000));
+  const col=p>=85?"var(--ok)":p>=60?"#d9961a":"var(--bad)";
+  $("ring").style.setProperty("--p",p);$("ring").style.setProperty("--c",col);
+  $("rPct").textContent=ar(p)+"٪";
+  $("verdict").textContent=`${ar(right)} من ${ar(tot)} — `+(p>=90?"ممتاز!":p>=80?"جيد جدًا":p>=65?"جيد، تحتاج مراجعة بسيطة":p>=50?"مقبول، راجع الأخطاء":"تحتاج مذاكرة أكثر");
+  $("stats").innerHTML=`<span>صحيحة: <b>${ar(right)}</b></span><span>خاطئة: <b>${ar(wrong)}</b></span><span>بدون إجابة: <b>${ar(skip)}</b></span><span>الوقت: <b>${ar(mins)} د</b></span>`;
+  const us=[...new Set(its.map(x=>x.u))].sort();
+  $("ubars").innerHTML=us.map(u=>{const q=its.filter(x=>x.u===u),r=q.filter(x=>S.ans[x.id]===x.a).length,pp=Math.round(r/q.length*100);
+    return `<div class="ub"><span class="l">${U[u].ar}</span><span class="v">${ar(r)}/${ar(q.length)}</span><div class="bar"><i style="width:${pp}%;background:${pp>=85?"var(--ok)":pp>=60?"#d9961a":"var(--bad)"}"></i></div></div>`}).join("");
+  $("againW").disabled=!(wrong+skip);
+  filter=wrong+skip?"bad":"all";drawRev();show("res");
+}
+function drawRev(){
+  const its=S.items,fs=[["all","الكل"],["bad","الغلط وبدون إجابة"],["ok","الصح"]];
+  $("filters").innerHTML=fs.map(f=>`<button class="${f[0]===filter?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("");
+  const list=its.map((x,k)=>({x,k})).filter(({x})=>{const m=S.ans[x.id];return filter==="all"||(filter==="ok"?m===x.a:m!==x.a)});
+  $("rev").innerHTML=list.length?list.map(({x,k})=>{const m=S.ans[x.id],ok=m===x.a,sk=m===undefined;
+    return `<div class="ri ${ok?"ok":sk?"skip":""}"><span class="tag">${U[x.u].ar} · سؤال ${ar(x.n)}</span><p class="q"><span class="num">${k+1}.</span>${esc(x.q)}</p><div class="ch">${x.ord.map((o,j)=>{let c="c";if(o===x.a)c+=" right";else if(o===m)c+=" wrong";return `<div class="${c}"><span class="k">${L[j]}</span><span>${esc(x.o[o])}</span></div>`}).join("")}</div><div class="st">${ok?"إجابتك صحيحة ✓":sk?"ما جاوبت على هذا السؤال":"إجابتك خطأ ✗"}</div></div>`}).join(""):`<p class="empty">ما فيه أسئلة هنا.</p>`;
+}
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;drawRev()});
+$("againW").onclick=()=>start(S.items.filter(x=>S.ans[x.id]!==x.a).map(({ord,...x})=>x));
+$("againA").onclick=()=>start(S.items.map(({ord,...x})=>x));
+$("homeB").onclick=()=>{stampAll();show("home")};
+}
+</script>
+</body>
+</html>

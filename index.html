@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اختبار التطوير المهني</title>
+<title>اختبار التطوير المهني ١</title>
 <meta name="claude:search" content="اختبار تفاعلي من 90 سؤال اختيار من متعدد في مادة التطوير المهني للعمارة، مقسم على خمس وحدات: عملية التصميم، الإظهار المعماري، تاريخ ونظريات العمارة، الأنظمة الإنشائية، ومواد البناء. تختار الوحدات وتجاوب، ثم تظهر النتيجة الكاملة مع تصحيح كل سؤال. تصميم يشبه ورقة رسم معماري بخطوط شبكية وحبر أسود ولون تصحيح أحمر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,10 +37,13 @@ h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0;font-weight:700;text-
 .sub{color:var(--mute);margin:6px 0 0}
 .stamp{border:1.5px solid var(--ink);background:var(--paper);padding:8px 14px;font-size:14px;line-height:1.4;border-radius:4px}
 .stamp b{display:block;font-size:22px}
+.sw{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sw a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border:1.5px solid var(--ink);border-radius:20px;background:var(--paper);min-height:40px;display:inline-flex;align-items:center}
+.sw a[aria-current]{background:var(--ink);color:var(--paper)}
 </style>
 <header><div class="wrap">
-  <div><h1>اختبار التطوير المهني</h1><p class="sub">٩٠ سؤال في خمس وحدات، والتصحيح كامل بعد ما تخلص</p></div>
-  <div class="stamp" id="stamp"><b>90</b>سؤال</div>
+  <div><nav class="sw"><a href="/pd-quiz/" aria-current="page">تطوير مهني ١</a><a href="/pd-quiz/pd2/">تطوير مهني ٢</a></nav><h1>اختبار التطوير المهني ١</h1><p class="sub" id="sub"></p></div>
+  <div class="stamp" id="stamp"></div>
 </div></header>
 
 <style>
@@ -265,6 +268,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const L="abcd";
+const stampAll=()=>{$("stamp").innerHTML=`<b>${ar(ALL.length)}</b>سؤال`};stampAll();
+$("sub").textContent=`${ar(ALL.length)} سؤال في ${["","وحدة","وحدتين","ثلاث وحدات","أربع وحدات","خمس وحدات","ست وحدات"][U.length]||U.length+" وحدات"}، والتصحيح كامل بعد ما تخلص`;
 let S=null,filter="all";
 
 $("units").innerHTML=U.map((u,i)=>`<label class="unit"><input type="checkbox" value="${i}" checked><span><span class="t">${u.ar}</span><span class="e">${u.en}</span></span><span class="n">${ar(u.q.length)} سؤال</span></label>`).join("");
@@ -349,7 +354,7 @@ function drawRev(){
 $("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;drawRev()});
 $("againW").onclick=()=>start(S.items.filter(x=>S.ans[x.id]!==x.a).map(({ord,...x})=>x));
 $("againA").onclick=()=>start(S.items.map(({ord,...x})=>x));
-$("homeB").onclick=()=>{$("stamp").innerHTML=`<b>90</b>سؤال`;show("home")};
+$("homeB").onclick=()=>{stampAll();show("home")};
 }
 </script>
 </body>
